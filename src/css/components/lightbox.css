@@ -1,3 +1,39 @@
 /**
 * Lightbox
 */
+
+img[data-full-img] {
+  cursor: pointer;
+}
+
+#lightbox {
+  border: none;
+  border-radius: 10px;
+  padding: 20px;
+  background-color: white;
+}
+#lightbox[open] {
+  animation: zoomIn 600ms;
+}
+@keyframes zoomIn {
+  from {
+    transform: scale(0.1);
+  }
+}
+
+dialog#lightbox::backdrop {
+    background-color: rgba(0, 0, 0, 0.8);
+    animation: fadeIn 3s;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+#lightbox img {
+  display: block;
+  width: 50vw;
+  height: 50vh;
+
+}
